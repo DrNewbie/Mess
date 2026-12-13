@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<mod name="Sandbox_Dependency_Block_Achievement"
+     description=" "
+	 contact=" "
+     author="Dr_Newbie"
+     version="1"
+     priority="100">
+	<hooks>
+		<post hook_id="lib/managers/Achievementmanager"
+		      script_path="Achievementmanager.lua"/>
+	</hooks>
+	<updates>
+		<update identifier="SandboxDependencyBlockAchievementGitHubUpdate"
+		        display_name="Sandbox_Dependency_Block_Achievement"
+		        install_dir="mods/"
+		        meta="https://drnewbie.github.io/Mess/Update/SandboxDependencyBlockAchievementGitHubUpdate.json"
+		        download="https://drnewbie.github.io/Mess/Update/SandboxDependencyBlockAchievementGitHubUpdate.zip"
+		        patchnotes="https://tinyurl.com/345z73zw"/>
+	</updates>
+</mod>
