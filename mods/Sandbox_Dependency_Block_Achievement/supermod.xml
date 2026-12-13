@@ -6,8 +6,8 @@
      version="1"
      priority="100">
 	<hooks>
-		<post hook_id="lib/managers/Achievementmanager"
-		      script_path="Achievementmanager.lua"/>
+		<post hook_id="lib/managers/achievmentmanager"
+		      script_path="achievmentmanager.lua"/>
 	</hooks>
 	<updates>
 		<update identifier="SandboxDependencyBlockAchievementGitHubUpdate"
