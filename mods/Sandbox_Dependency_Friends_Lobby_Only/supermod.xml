@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<mod name="Sandbox_Dependency_Friends_Lobby_Only"
+     description=" "
+	 contact=" "
+     author="Dr_Newbie"
+     version="1"
+     priority="100">
+	<hooks>
+		<post hook_id="lib/network/matchmaking/networkmatchmakingsteam"
+		      script_path="networkmatchmakingsteam.lua"/>
+	</hooks>
+	<updates>
+		<update identifier="SandboxDependencyFriendsLobbyOnlyGitHubUpdate"
+		        display_name="Sandbox_Dependency_Friends_Lobby_Only"
+		        install_dir="mods/"
+		        meta="https://drnewbie.github.io/Mess/Update/SandboxDependencyFriendsLobbyOnlyGitHubUpdate.json"
+		        download="https://drnewbie.github.io/Mess/Update/SandboxDependencyFriendsLobbyOnlyGitHubUpdate.zip"
+		        patchnotes="https://tinyurl.com/5fz5xmuk"/>
+	</updates>
+</mod>
