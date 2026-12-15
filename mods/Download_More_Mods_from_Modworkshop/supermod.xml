@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<mod name="Download More Mods from ModWorkshop"
+     description="https://modworkshop.net/mod/60389"
+     author="Dr_Newbie"
+     version="2026-12-15"
+     priority="900">
+	<updates>
+		<update identifier="DownloadMoreModsfromModworkshopGitHubUpdate"
+		        display_name="Download More Mods from ModWorkshop"
+		        install_dir="mods/"
+		        meta="https://drnewbie.github.io/Mess/Update/DownloadMoreModsfromModworkshopGitHubUpdate.json"
+		        download_url="https://drnewbie.github.io/Mess/Update/DownloadMoreModsfromModworkshopGitHubUpdate.zip"
+		        patchnotes="https://tinyurl.com/2987jjdg"/>
+	</updates>
+	<hooks>
+		<post hook_id="lib/managers/menu/pages/modworkshopbasemodspage"
+		      script_path="base.lua"/>
+	</hooks>
+</mod>
