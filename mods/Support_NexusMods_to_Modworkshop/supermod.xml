@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<mod name="Support NexusMods to ModWorkshop"
+     description=" "
+     author="Dr_Newbie"
+     version="2026-12-19"
+     priority="-900">
+	<hooks>
+		<post hook_id="lib/managers/menu/pages/modworkshopbasemodspage"
+		      script_path="base.lua"/>
+	</hooks>
+</mod>
