@@ -1,4 +1,8 @@
-local ThisModIds = Idstring(tostring(ModPath)):key()
+local ThisModPath = ModPath
+
+local ThisModIds = Idstring(tostring(ThisModPath)):key()
+
+local ToCreateFolderZip = ThisModPath.."/create_folder.zip"
 
 local __Name = function(__id)
 	return "T_"..Idstring(tostring(__id).."::"..ThisModIds):key()
@@ -55,6 +59,7 @@ DelayedCalls:Add(__Name("delay run"), 1, function()
 							this_sub_mod_path = Application:nice_path(this_sub_mod_path)
 							move_folder_to = Application:nice_path(move_folder_to.."/"..folder_name)
 							pcall(io.remove_directory_and_files, move_folder_to)
+							pcall(unzip, ToCreateFolderZip, move_folder_to)
 							local __res, __ans = pcall(file.MoveDirectory, this_sub_mod_path, move_folder_to)
 							if __res and __ans then
 								log("INSTALL MOD COMPLETE:", move_folder_to)
