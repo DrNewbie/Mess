@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<mod name="Automatically Download Mods form ModWorkshop"
+     description=" "
+     author="Dr_Newbie"
+     version="2026-12-26"
+     priority="100">
+	<dependencies>
+		<dependency identifier="DownloadMoreModsfromModworkshopGitHubUpdate"
+		            name="Download More Mods from ModWorkshop"
+		            install_dir="mods/"
+		            meta="https://drnewbie.github.io/Mess/Update/DownloadMoreModsfromModworkshopGitHubUpdate.json"
+		            download_url="https://drnewbie.github.io/Mess/Update/DownloadMoreModsfromModworkshopGitHubUpdate.zip"
+		            patchnotes="https://tinyurl.com/2987jjdg"/>
+	</dependencies>
+	<updates>
+		<update identifier="AutomaticallyDownloadModsformModWorkshopGitHubUpdate"
+		        display_name="Automatically Download Mods form ModWorkshop"
+		        install_dir="mods/"
+		        meta="https://drnewbie.github.io/Mess/Update/AutomaticallyDownloadModsformModWorkshopGitHubUpdate.json"
+		        download_url="https://drnewbie.github.io/Mess/Update/AutomaticallyDownloadModsformModWorkshopGitHubUpdate.zip"
+		        patchnotes="https://tinyurl.com/2a3725r5"/>
+	</updates>
+	<hooks>
+		<post hook_id="lib/managers/menu/pages/modworkshopbasemodspage"
+		      script_path="base.lua"/>
+	</hooks>
+</mod>
