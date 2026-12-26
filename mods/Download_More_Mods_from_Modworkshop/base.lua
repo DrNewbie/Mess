@@ -34,6 +34,7 @@ DelayedCalls:Add(__Name("delay run"), 1, function()
 				local __sub_folder = file.GetDirectories(this_mods_path) or {}
 				for _, folder_name in pairs(__sub_folder) do
 					local this_sub_mod_path = this_mods_path.."/"..folder_name
+					local this_sub_mod_move_to = move_folder_to.."/"..folder_name
 					local mod_txt_path = this_sub_mod_path.."/mod.txt"
 					local supermod_xml_path = this_sub_mod_path.."/supermod.xml"
 					local beard_mod_path = this_sub_mod_path.."/main.xml"
@@ -60,28 +61,30 @@ DelayedCalls:Add(__Name("delay run"), 1, function()
 						end
 					end
 					if is_check_okay then
-						DelayedCalls:Add(__Name("delay run: "..folder_name), 1, function()
-							this_sub_mod_path = Application:nice_path(this_sub_mod_path)
-							move_folder_to = Application:nice_path(move_folder_to.."/"..folder_name)
-							pcall(io.remove_directory_and_files, move_folder_to)
-							pcall(unzip, ToCreateFolderZip, move_folder_to)
-							local __res, __ans = pcall(file.MoveDirectory, this_sub_mod_path, move_folder_to)
-							if __res and __ans then
-								log("INSTALL MOD COMPLETE:", move_folder_to)
-							end
-						end)
+						this_sub_mod_path = Application:nice_path(this_sub_mod_path)
+						this_sub_mod_move_to = Application:nice_path(this_sub_mod_move_to)
+						
+						pcall(unzip, ToCreateFolderZip, this_sub_mod_move_to)
+						
+						local __res, __ans = file.MoveDirectory(this_sub_mod_path, this_sub_mod_move_to)
+						if __res then
+							log("INSTALL MOD COMPLETE:", this_sub_mod_move_to)
+						end
 					end
 				end
 				return
 			end
 			local uninstall_main_function = function(mod_id)
-				local move_folder_to = Application:nice_path(Application:base_path()..'/mods/'..mod_id)
-				if not file.DirectoryExists(move_folder_to) then
+				local uninstall_move_folder_to = Application:nice_path(Application:base_path()..'/mods/'..mod_id)
+				if not file.DirectoryExists(uninstall_move_folder_to) then
 					log("NO FOUND - THIS PAYDAY 2 MOD FOLDER - MOD ID:", mod_id)
 					return
 				end
-				pcall(io.remove_directory_and_files, move_folder_to)
-				log("REMOVE MOD COMPLETE:", move_folder_to)
+				local p_res, p_ans = pcall(io.remove_directory_and_files, uninstall_move_folder_to)
+				if not p_res or not p_ans then
+					os.execute('RD /S /Q "'.. uninstall_move_folder_to ..'"')
+				end				
+				log("REMOVE MOD COMPLETE:", uninstall_move_folder_to)
 				return true
 			end
 			Hooks:PostHook(ModWorkshopManager, "_check_start_download", __Name("_check_start_download"), function(self)
