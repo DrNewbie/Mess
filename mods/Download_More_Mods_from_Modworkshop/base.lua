@@ -8,6 +8,11 @@ local __Name = function(__id)
 	return "T_"..Idstring(tostring(__id).."::"..ThisModIds):key()
 end
 
+if _G[__Name(1)] then
+	return
+end
+_G[__Name(1)] = true
+
 DelayedCalls:Add(__Name("delay run"), 1, function()
 	pcall(function()
 		if ModWorkshopBaseModsPage then
