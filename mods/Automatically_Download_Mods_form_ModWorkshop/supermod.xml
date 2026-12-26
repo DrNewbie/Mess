@@ -18,7 +18,7 @@
 		        install_dir="mods/"
 		        meta="https://drnewbie.github.io/Mess/Update/AutomaticallyDownloadModsformModWorkshopGitHubUpdate.json"
 		        download_url="https://drnewbie.github.io/Mess/Update/AutomaticallyDownloadModsformModWorkshopGitHubUpdate.zip"
-		        patchnotes="https://tinyurl.com/2a3725r5"/>
+		        patchnotes="https://tinyurl.com/2var5ntu"/>
 	</updates>
 	<hooks>
 		<post hook_id="lib/managers/menu/pages/modworkshopbasemodspage"
