@@ -232,17 +232,19 @@ function HudBattleAnnouncersNotification.load_config()
 		if __file.DirectoryExists(__dir) then
 			local __sub_folder = __file.GetDirectories(__dir)
 			for _, folder_name in pairs(__sub_folder) do
-				local ThisModFilesPath = __dir..folder_name.."/files/"
-				if __file.DirectoryExists(ThisModFilesPath) and __io.file_is_readable(__dir..folder_name.."/battle_announcers_identity_card.txt") then
-					local __sub_sub_folder = __file.GetDirectories(ThisModFilesPath)
-					for _, sub_folder_name in pairs(__sub_sub_folder) do
-						local cfg_path = ThisModFilesPath..sub_folder_name.."/config.txt"
-						if __io.file_is_readable(cfg_path) then
-							local load_from_cfg = __io.load_as_json(cfg_path, "r")
-							if type(load_from_cfg) == "table" then
-								load_from_cfg.__main_path = ThisModFilesPath
-								load_from_cfg.__main_volume = __Name(ThisModFilesPath.."::main_volume")
-								table.insert(cfg_data, load_from_cfg)
+				for _, sub_folder_name in pairs({"/files/", "/"}) do
+					local ThisModFilesPath = __dir..folder_name..sub_folder_name
+					if __file.DirectoryExists(ThisModFilesPath) and __io.file_is_readable(__dir..folder_name.."/battle_announcers_identity_card.txt") then
+						local __sub_sub_folder = __file.GetDirectories(ThisModFilesPath)
+						for _, sub_folder_name in pairs(__sub_sub_folder) do
+							local cfg_path = ThisModFilesPath..sub_folder_name.."/config.txt"
+							if __io.file_is_readable(cfg_path) then
+								local load_from_cfg = __io.load_as_json(cfg_path, "r")
+								if type(load_from_cfg) == "table" then
+									load_from_cfg.__main_path = ThisModFilesPath
+									load_from_cfg.__main_volume = __Name(ThisModFilesPath.."::main_volume")
+									table.insert(cfg_data, load_from_cfg)
+								end
 							end
 						end
 					end

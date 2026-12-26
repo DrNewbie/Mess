@@ -56,44 +56,46 @@ Hooks:Add("MenuManagerPopulateCustomMenus", __Name("MenuManagerPopulateCustomMen
 	for _, __dir in pairs(__check_this_directory) do
 		if __file.DirectoryExists(__dir) then
 			local __sub_folder = __file.GetDirectories(__dir)
-			for _, folder_name in pairs(__sub_folder) do
-				local ThisModFilesPath = __dir..folder_name.."/files/"
-				if __file.DirectoryExists(ThisModFilesPath) and __io.file_is_readable(__dir..folder_name.."/battle_announcers_identity_card.txt") then
-					local __sub_sub_folder = __file.GetDirectories(ThisModFilesPath)
-					for _, sub_folder_name in pairs(__sub_sub_folder) do
-						local cfg_path = ThisModFilesPath..sub_folder_name.."/config.txt"
-						if __io.file_is_readable(cfg_path) then
-							local __this_package_title_id = __Name(ThisModFilesPath..sub_folder_name.."::title_id")
-							local __this_package_desc_id = __Name(ThisModFilesPath..sub_folder_name.."::desc_id")
-							local __this_package_callback = __Name(ThisModFilesPath..sub_folder_name.."::callback")
-							local __this_package_main_volume = __Name(ThisModFilesPath..sub_folder_name.."::main_volume")
-							managers.localization:add_localized_strings({
-								[__this_package_title_id] = sub_folder_name,
-								[__this_package_desc_id] = ThisModFilesPath..sub_folder_name
-							})
-							if type(_G[ThisModData][__this_package_main_volume]) ~= "number" then
-								_G[ThisModData][__this_package_main_volume] = 50
+			for _, folder_name in pairs(__sub_folder) do				
+				for _, sub_folder_name in pairs({"/files/", "/"}) do
+					local ThisModFilesPath = __dir..folder_name..sub_folder_name
+					if __file.DirectoryExists(ThisModFilesPath) and __io.file_is_readable(__dir..folder_name.."/battle_announcers_identity_card.txt") then
+						local __sub_sub_folder = __file.GetDirectories(ThisModFilesPath)
+						for _, sub_folder_name in pairs(__sub_sub_folder) do
+							local cfg_path = ThisModFilesPath..sub_folder_name.."/config.txt"
+							if __io.file_is_readable(cfg_path) then
+								local __this_package_title_id = __Name(ThisModFilesPath..sub_folder_name.."::title_id")
+								local __this_package_desc_id = __Name(ThisModFilesPath..sub_folder_name.."::desc_id")
+								local __this_package_callback = __Name(ThisModFilesPath..sub_folder_name.."::callback")
+								local __this_package_main_volume = __Name(ThisModFilesPath..sub_folder_name.."::main_volume")
+								managers.localization:add_localized_strings({
+									[__this_package_title_id] = sub_folder_name,
+									[__this_package_desc_id] = ThisModFilesPath..sub_folder_name
+								})
+								if type(_G[ThisModData][__this_package_main_volume]) ~= "number" then
+									_G[ThisModData][__this_package_main_volume] = 50
+								end
+								_G[ThisModData][__this_package_main_volume] = math.clamp(_G[ThisModData][__this_package_main_volume], 0, 100)
+								MenuCallbackHandler[__this_package_callback] = function(self, item)
+									_G[ThisModData] = _G[ThisModData] or {}
+									_G[ThisModData][__this_package_main_volume] = math.clamp(math.floor(item:value()), 0, 100)
+									DelayedCalls:Add(__Name("this_package_callback_delay_save"), 1, function()
+										__Save()
+									end)
+								end
+								MenuHelper:AddSlider({
+								  id = __Name(cfg_path),
+								  title = __this_package_title_id,
+								  desc = __this_package_desc_id,
+								  callback = __this_package_callback,
+								  value = _G[ThisModData][__this_package_main_volume],
+								  min = 0,
+								  max = 100,
+								  step = 1,
+								  show_value = true,
+								  menu_id = ThisModMenuID
+								})
 							end
-							_G[ThisModData][__this_package_main_volume] = math.clamp(_G[ThisModData][__this_package_main_volume], 0, 100)
-							MenuCallbackHandler[__this_package_callback] = function(self, item)
-								_G[ThisModData] = _G[ThisModData] or {}
-								_G[ThisModData][__this_package_main_volume] = math.clamp(math.floor(item:value()), 0, 100)
-								DelayedCalls:Add(__Name("this_package_callback_delay_save"), 1, function()
-									__Save()
-								end)
-							end
-							MenuHelper:AddSlider({
-							  id = __Name(cfg_path),
-							  title = __this_package_title_id,
-							  desc = __this_package_desc_id,
-							  callback = __this_package_callback,
-							  value = _G[ThisModData][__this_package_main_volume],
-							  min = 0,
-							  max = 100,
-							  step = 1,
-							  show_value = true,
-							  menu_id = ThisModMenuID
-							})
 						end
 					end
 				end
