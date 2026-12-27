@@ -29,18 +29,13 @@ DelayedCalls:Add(__Name("delay hook"), 1, function()
 	Hooks:PostHook(CrimeNetGui, "add_server_job", __Name("add_server_job"), function(self, __data, ...)
 		if type(__data) == "table" and __data.id and __data.room_id then
 			local __icon_texture = nil
-			if type(EpicMM) == "userdata" and type(EpicMM.lobby) == "function" then
-				local lobby = EpicMM:lobby(__data.room_id)
-				if type(lobby) == "userdata" and type(lobby.key_value) == "function" then
-					local owner_account_id = tostring(lobby:key_value("owner_account_id"))
-					if string.len(owner_account_id) > 17 then
-						--Epic
-						__icon_texture = EGS_ICON_PATH
-					elseif string.len(owner_account_id) == 17 then
-						--Steam
-						__icon_texture = STEAM_ICON_PATH
-					end
-				end
+			local host_id = tostring(__data.host_id)
+			if string.len(host_id) > 17 then
+				--Epic
+				__icon_texture = EGS_ICON_PATH
+			elseif string.len(host_id) == 17 then
+				--Steam
+				__icon_texture = STEAM_ICON_PATH
 			end
 			local job = self._jobs[__data.id]
 			if __icon_texture and type(job) == "table" and type(job.icon_panel) == "userdata" and type(job.side_panel.child) == "function" then
